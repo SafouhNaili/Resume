@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Safouh Naili — Portfolio & Resume</title>
+    <meta name="description" content="Safouh Naili — Junior .NET Developer & Systems Engineer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav">
+        <a class="brand" href="#top">SN</a>
+        <div class="links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <button id="themeToggle" class="icon" aria-label="Toggle theme">☾</button>
+      </nav>
+    </header>
+
+    <main id="top" class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <img src="safouh-headshot.jpg" alt="Photo of Safouh Naili" class="avatar" />
+        <div class="hero-txt">
+          <h1>Safouh Naili</h1>
+          <p class="subtitle">Junior .NET Developer • Systems Engineer</p>
+          <p class="lede">I build small, reliable systems and automate the boring stuff — from Windows fleet tasks and dashboards to AWS-hosted apps.</p>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Contact</a>
+            <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Open Résumé</a>
+          </div>
+          <div class="social">
+            <a href="mailto:safouhnaili@gmail.com" aria-label="Email">📧</a>
+            <a href="https://www.linkedin.com/in/safouh-naili" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+            <a href="https://github.com/SafouhNaili" target="_blank" rel="noopener" aria-label="GitHub">{ }</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="card">
+        <h2>About me</h2>
+        <p>
+          Systems Engineer transitioning into C#/.NET development. Experience deploying automation at scale on
+          Windows servers (PowerShell, Task Scheduler, Robocopy) and standing up lean cloud pieces on AWS. Strong
+          fundamentals in C#, .NET, SQL, and version control.
+        </p>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="card">
+        <h2>Skills</h2>
+        <ul class="tags">
+          <li>C# / .NET (ASP.NET Core)</li>
+          <li>SQL (SQL Server)</li>
+          <li>PowerShell</li>
+          <li>AWS (S3, CloudFront, EC2, RDS, IAM)</li>
+          <li>Python (Flask, pandas)</li>
+          <li>Linux & Windows Admin</li>
+          <li>Git & GitHub</li>
+        </ul>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="card">
+        <h2>Selected Projects</h2>
+        <article class="proj">
+          <h3>Remote Firewall Automation Dashboard</h3>
+          <p>PowerShell-driven, browser-hosted dashboard to view/toggle Windows Firewall rules across 10+ production servers. Parallel exec via WinRM/CIM, credential vaulting, RBAC; persistence via Task Scheduler.</p>
+        </article>
+        <article class="proj">
+          <h3>AI Chatbot for Internal Productivity</h3>
+          <p>Flask app hosted on EC2 that uses keyword + fuzzy matching over an Excel dataset to surface internal tools fast; pandas/openpyxl/fuzzywuzzy; SGs used for hardening.</p>
+        </article>
+        <article class="proj">
+          <h3>3‑Tier Web App (AWS + Terraform)</h3>
+          <p>ALB + EC2 frontend, EC2 backend, and RDS with modules; S3 for static assets; IAM roles for least privilege — demonstrates end‑to‑end IaC.</p>
+        </article>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="card">
+        <h2>Contact</h2>
+        <p><strong>Email:</strong> <a href="mailto:safouhnaili@gmail.com">safouhnaili@gmail.com</a> &nbsp;•&nbsp; <strong>Phone:</strong> <a href="tel:+12812353235">(281) 235‑3235</a></p>
+        <p><strong>Links:</strong> <a href="https://www.linkedin.com/in/safouh-naili" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/SafouhNaili" target="_blank" rel="noopener">GitHub</a></p>
+      </section>
+
+      <footer class="footer">
+        <p>© <span id="year"></span> Safouh Naili · Hosted on S3</p>
+      </footer>
+    </main>
+
+    <script>
+      // light/dark theme toggle (no dependencies)
+      const root = document.documentElement;
+      const key = 'sn-theme';
+      const saved = localStorage.getItem(key);
+      if (saved) root.dataset.theme = saved;
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        root.dataset.theme = next;
+        localStorage.setItem(key, next);
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
+
+
